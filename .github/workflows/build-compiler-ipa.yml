@@ -31,7 +31,12 @@ jobs:
 
       - name: Install build tools
         run: |
-          brew install ninja llvm libarchive pkg-config meson
+          brew install ninja llvm lld libarchive pkg-config meson
+          # Homebrew llvm >= 23 ships LLD as a separate formula; iSH's VDSO
+          # build calls clang -fuse-ld=lld, so ld.lld must sit next to clang.
+          ln -sf "$(brew --prefix lld)/bin/ld.lld" "$(brew --prefix llvm)/bin/ld.lld"
+          ls -l "$(brew --prefix llvm)/bin/ld.lld"
+          "$(brew --prefix llvm)/bin/ld.lld" --version
           xcodebuild -downloadComponent MetalToolchain || true
           xcrun -sdk iphoneos metal --version || echo "metal toolchain unavailable"
 
