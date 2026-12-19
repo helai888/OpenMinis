@@ -135,6 +135,9 @@ final class OffloadPermissionManager: ObservableObject {
         .init(name: "apple-speech", displayLabel: "Speech", description: "", category: .media, showInSettings: false),
         .init(name: "apple-player", displayLabel: "Player", description: "", category: .media, showInSettings: false),
         .init(name: "apple-media", displayLabel: "Media", description: "", category: .media, showInSettings: false),
+        // Native compilation always needs an additional per-invocation approval
+        // at dispatch; Bypass/Ask Once here never waive that trusted-source gate.
+        .init(name: "minis-compiler", displayLabel: "Native Compiler", description: "Trusted source only: compiles inside Minis and may read app files. Every build requires confirmation; no artifacts are executed.", category: .system, showInSettings: true),
         // System — no personal data, always bypass
         .init(name: "apple-device", displayLabel: "Device", description: "", category: .system, showInSettings: false),
         .init(name: "apple-notification", displayLabel: "Notification", description: "", category: .system, showInSettings: false),
@@ -231,6 +234,11 @@ final class OffloadPermissionManager: ObservableObject {
         let trimmed = sessionId?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let sessionId = trimmed.isEmpty ? OFFLOAD_GLOBAL_SESSION_ID : trimmed
         let level = permissionLevel(for: command)
+
+        // This command's build gate runs at the native dispatch site on EVERY
+        // invocation (also under sh/env/scripts). Avoid a second Ask Once sheet;
+        // the status action is read-only and does not need build approval.
+        if command == "minis-compiler", level != .notAllowed { return .allowed }
 
         switch level {
         case .bypass:

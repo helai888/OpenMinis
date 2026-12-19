@@ -1,0 +1,5 @@
+Package: com.example.miniscompiler.demo
+Name: MinisCompilerDemo
+Version: 1.0
+Maintainer: Minis Fixture <fixture@example.invalid>
+Description: User-controlled native compiler demonstration fixture

@@ -29,6 +29,7 @@
 #import "FFmpegOffload.h"
 #import "MinisAppDirectories.h"
 #import "NativeOffloadUtils.h"
+#import "CompilerOffload.h"
 #import "CalendarOffload.h"
 #import "LocationOffload.h"
 #import "WeatherOffload.h"

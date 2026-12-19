@@ -115,19 +115,16 @@ struct EnvironmentVariablesView: View {
                 .disabled(store.waitingForProtectedData || store.entries.isEmpty)
             }
         }
-        .fileImporter(isPresented: $showingImportFile, allowedContentTypes: [.json, .plainText, .data]) { result in
-            switch result {
-            case .success(let url):
-                let scoped = url.startAccessingSecurityScopedResource()
-                defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                guard let data = try? Data(contentsOf: url) else {
-                    importMessage = AppLocalized("Failed to read file.")
-                    return
-                }
-                startImport(data: data, fileName: url.lastPathComponent)
-            case .failure(let error):
-                importMessage = error.localizedDescription
+        .copyingDocumentImporter(isPresented: $showingImportFile,
+                                 allowedContentTypes: [.json, .plainText, .data]) { urls in
+            guard let url = urls?.first else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            guard let data = try? Data(contentsOf: url) else {
+                importMessage = AppLocalized("Failed to read file.")
+                return
             }
+            startImport(data: data, fileName: url.lastPathComponent)
         }
         .showingHiddenFilesInFileDialogs()
         .sheet(item: $importPreview) { preview in

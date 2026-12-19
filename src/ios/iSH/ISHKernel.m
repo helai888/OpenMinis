@@ -93,6 +93,7 @@ static size_t ish_available_memory(void) {
 #import "NotificationOffload.h"
 #import "PlayerOffload.h"
 #import "ModelUseOffload.h"
+#import "CompilerOffload.h"
 #import "RemindersOffload.h"
 #import "BluetoothOffload.h"
 #import "NFCOffload.h"
@@ -1697,6 +1698,7 @@ const int ISHKernelBootDisabledByDiagnostics = -95;   // -EOPNOTSUPP
     speech_offload_register();
     notification_offload_register();
     model_use_offload_register();
+    compiler_offload_register();
     reminders_offload_register();
     bluetooth_offload_register();
     sessions_offload_register();

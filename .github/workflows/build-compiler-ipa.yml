@@ -1,0 +1,184 @@
+name: build-compiler-ipa
+
+# Unsigned Compiler-edition IPA for the native-compiler v0.6 checkpoint
+# (FileImportFix copy-mode + App Group fallback) on OpenMinis 91901db.
+# The IPA is not signed; sign it with your own certificate before installing.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Init iSH submodule only
+        run: git submodule update --init deps/ish
+
+      - name: Show toolchain versions
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          ls /Applications | grep -i xcode || true
+          python3 --version
+          go version || true
+
+      - name: Install build tools
+        run: |
+          brew install ninja llvm libarchive pkg-config meson
+          xcodebuild -downloadComponent MetalToolchain || true
+          xcrun -sdk iphoneos metal --version || echo "metal toolchain unavailable"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+          cache: false
+
+      - name: Restore native deps cache
+        id: deps-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            deps/frameworks
+            deps/libs
+            deps/include
+            deps/resources
+            deps/lame-build
+          key: minis-deps-v1-${{ hashFiles('deps/build_lame.sh', 'deps/build_ffmpeg.sh', 'deps/build_ish.sh', 'deps/build_aot.sh', 'deps/prepare_alpine_rootfs.sh', 'deps/build_rclone_ios.sh', '.gitmodules') }}
+
+      - name: Build LAME and FFmpeg
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: |
+          ./deps/build_lame.sh
+          ./deps/build_ffmpeg.sh
+
+      - name: Build iSH and Alpine rootfs
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: |
+          ./deps/build_ish.sh
+          ./deps/prepare_alpine_rootfs.sh
+
+      - name: Build rclone
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        run: ./deps/build_rclone_ios.sh
+
+      - name: Verify native deps outputs
+        run: |
+          ls deps/frameworks
+          ls deps/libs
+          ls -lh deps/resources/alpine-rootfs.zip
+          test -d deps/frameworks/Rclone.xcframework
+          test -d deps/frameworks/FFmpeg.xcframework
+          test -f deps/libs/libish.a
+
+      - name: Save native deps cache
+        if: steps.deps-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            deps/frameworks
+            deps/libs
+            deps/include
+            deps/resources
+            deps/lame-build
+          key: ${{ steps.deps-cache.outputs.cache-primary-key }}
+
+      - name: Provider customization template
+        run: |
+          cp src/ios/Configs/ProviderCustomization.xcconfig.example \
+             src/ios/Configs/ProviderCustomization.xcconfig
+
+      - name: Provision pinned native compiler toolchain (with Logos/Perl)
+        run: |
+          python3 scripts/native-compiler/native_compiler.py provision --download --with-logos
+          python3 scripts/native-compiler/native_compiler.py check --with-logos
+
+      - name: Checkout SDK 16.4 and 26.0 from helai888/dylix
+        uses: actions/checkout@v4
+        with:
+          repository: helai888/dylix
+          path: dylix-sdks
+          sparse-checkout: |
+            Resources/SDK
+            LocalSDKs/iPhoneOS26.0.sdk
+
+      - name: Validate SDK roots
+        run: |
+          python3 scripts/native-compiler/build_compiler_app.py \
+            --sdk-16-4-root "$GITHUB_WORKSPACE/dylix-sdks/Resources/SDK" \
+            --sdk-26-0-root "$GITHUB_WORKSPACE/dylix-sdks/LocalSDKs/iPhoneOS26.0.sdk" \
+            --accept-sdk-license --dry-run
+
+      - name: Archive unsigned Compiler edition
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project src/ios/Minis.xcodeproj \
+            -scheme Minis \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$GITHUB_WORKSPACE/build/Minis.xcarchive" \
+            -derivedDataPath "$GITHUB_WORKSPACE/build/DerivedData" \
+            archive \
+            ARCHS=arm64 \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            ENABLE_USER_SCRIPT_SANDBOXING=NO \
+            MINIS_NATIVE_COMPILER_ENABLED=YES \
+            MINIS_NATIVE_LOGOS_ENABLED=YES \
+            MINIS_NATIVE_COMPILER_SDK_16_4_ROOT="$GITHUB_WORKSPACE/dylix-sdks/Resources/SDK" \
+            MINIS_NATIVE_COMPILER_SDK_26_0_ROOT="$GITHUB_WORKSPACE/dylix-sdks/LocalSDKs/iPhoneOS26.0.sdk" \
+            MINIS_NATIVE_COMPILER_ACCEPT_SDK_LICENSE=YES \
+            2>&1 | tee "$GITHUB_WORKSPACE/build/xcodebuild.log" | tail -n 100
+
+      - name: Package unsigned IPA and verify payload
+        run: |
+          APP="$GITHUB_WORKSPACE/build/Minis.xcarchive/Products/Applications/Minis.app"
+          test -d "$APP"
+          echo "== app size =="
+          du -sh "$APP"
+          echo "== native compiler manifest =="
+          cat "$APP/NativeCompiler/manifest.json"
+          echo "== frameworks =="
+          ls "$APP/Frameworks"
+          test -d "$APP/NativeCompiler/SDK/16.4"
+          test -d "$APP/NativeCompiler/SDK/26.0"
+          test -d "$APP/Frameworks/clang.framework"
+          test -d "$APP/Frameworks/perl.framework"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"
+          mkdir -p "$GITHUB_WORKSPACE/build/Payload"
+          cp -R "$APP" "$GITHUB_WORKSPACE/build/Payload/"
+          cd "$GITHUB_WORKSPACE/build"
+          ditto -c -k --sequesterRsrc --keepParent Payload \
+            "Minis-1.16-native-compiler-v0.6-unsigned.ipa"
+          ls -lh "Minis-1.16-native-compiler-v0.6-unsigned.ipa"
+          shasum -a 256 "Minis-1.16-native-compiler-v0.6-unsigned.ipa" \
+            | tee "Minis-1.16-native-compiler-v0.6-unsigned.ipa.sha256"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Minis-native-compiler-v0.6-unsigned-ipa
+          path: |
+            build/Minis-1.16-native-compiler-v0.6-unsigned.ipa
+            build/Minis-1.16-native-compiler-v0.6-unsigned.ipa.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 14

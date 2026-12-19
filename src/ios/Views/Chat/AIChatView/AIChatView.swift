@@ -1606,19 +1606,16 @@ struct AIChatView: View {
                 }
             }
         }
-        .fileImporter(
+        .copyingDocumentImporter(
             isPresented: $showDocumentPicker,
             allowedContentTypes: [.image, .pdf, .plainText, .json, .sourceCode, .presentation, .spreadsheet, .data],
             allowsMultipleSelection: true
-        ) { [vm] result in
-            // [INV-261022-05] `[vm]`, not `self`: see the .onReceive pair below.
-            switch result {
-            case .success(let urls):
-                for url in urls {
-                    vm.addFileAttachment(from: url)
-                }
-            case .failure(let error):
-                minisLogger.error("File import failed: \(error.localizedDescription)")
+        ) { [vm] urls in
+            // `[vm]`, not the view value: keep the importer callback
+            // independent of SwiftUI's transient view struct, as required by
+            // the iOS 16 stale-copy fix.
+            for url in urls ?? [] {
+                vm.addFileAttachment(from: url)
             }
         }
         // [T-minisurl-wrong-active-session] A draft opened from the UI has

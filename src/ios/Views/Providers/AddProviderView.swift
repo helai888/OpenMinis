@@ -399,8 +399,8 @@ struct AddProviderView: View {
             }
             .macSheetFrame(minHeight: 420, idealHeight: 520)
         }
-        .fileImporter(isPresented: $showImportFile, allowedContentTypes: [.json]) { result in
-            handleImport(result)
+        .copyingDocumentImporter(isPresented: $showImportFile, allowedContentTypes: [.json]) { urls in
+            handleImport(urls)
         }
         .alert(AppLocalized("Import"), isPresented: $showImportResult) {
             Button("OK") {
@@ -416,32 +416,24 @@ struct AddProviderView: View {
         }
     }
 
-    private func handleImport(_ result: Result<URL, Error>) {
+    private func handleImport(_ urls: [URL]?) {
         importSucceeded = false
-        switch result {
-        case .success(let url):
-            guard url.startAccessingSecurityScopedResource() else {
-                importMessage = AppLocalized("Cannot access the selected file.")
-                showImportResult = true
-                return
-            }
-            defer { url.stopAccessingSecurityScopedResource() }
-            guard let data = try? Data(contentsOf: url),
-                  let json = String(data: data, encoding: .utf8) else {
-                importMessage = AppLocalized("Failed to read file.")
-                showImportResult = true
-                return
-            }
-            if let label = store.importInstanceJSON(json) {
-                importMessage = AppLocalized("Imported provider \"\(label)\" successfully.")
-                importSucceeded = true
-            } else {
-                importMessage = AppLocalized("Invalid provider configuration file.")
-            }
+        guard let url = urls?.first else { return }
+        let scoped = url.startAccessingSecurityScopedResource()
+        defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        guard let data = try? Data(contentsOf: url),
+              let json = String(data: data, encoding: .utf8) else {
+            importMessage = AppLocalized("Failed to read file.")
             showImportResult = true
-        case .failure:
-            break
+            return
         }
+        if let label = store.importInstanceJSON(json) {
+            importMessage = AppLocalized("Imported provider \"\(label)\" successfully.")
+            importSucceeded = true
+        } else {
+            importMessage = AppLocalized("Invalid provider configuration file.")
+        }
+        showImportResult = true
     }
 
     private var navigationTitle: String {

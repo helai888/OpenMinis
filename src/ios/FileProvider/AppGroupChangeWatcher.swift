@@ -45,6 +45,10 @@ final class AppGroupChangeWatcher {
     /// Start watching the three exposed roots. Idempotent — calling twice is a no-op.
     func start() {
         guard !started else { return }
+        guard AIChatViewModel.hasSharedAppGroupContainer else {
+            logger.error("[FPSyncTrace] App Group unavailable; skipping extension watcher because the app-private fallback is not shared with FileProvider")
+            return
+        }
         started = true
 
         let fm = FileManager.default

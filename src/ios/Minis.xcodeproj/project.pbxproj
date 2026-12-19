@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4E43504C0000000000000027 /* MNCDebPackage.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C0000000000000013 /* MNCDebPackage.m */; };
+		4E43504C0000000000000025 /* MNCLogosPreprocessor.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C0000000000000011 /* MNCLogosPreprocessor.m */; };
+		4E43504C000000000000001F /* MinisNativeCompiler.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C000000000000000B /* MinisNativeCompiler.m */; };
+		4E43504C0000000000000020 /* MNCToolchain.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C000000000000000C /* MNCToolchain.m */; };
+		4E43504C0000000000000022 /* CompilerOffload.m in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C000000000000000E /* CompilerOffload.m */; };
+		4E43504C0000000000000023 /* CompilerOffloadBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E43504C000000000000000F /* CompilerOffloadBridge.swift */; };
 		21FED4B7BB6F6D9476C9992E /* VoiceProvider+System.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88993FC8E3F0199C6638F664 /* VoiceProvider+System.swift */; };
 		241D530017827D7F0EB604DE /* VoiceProviderFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2941B643B8A2F048A2B154E /* VoiceProviderFactory.swift */; };
 		2A4FD49F872431D703328384 /* VoiceOutputPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 424510790AF3FB2452D3CCE3 /* VoiceOutputPlayer.swift */; };
@@ -310,6 +316,7 @@
 		E5E000009 /* MinisShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E5E000010 /* MinisShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E5E00000A /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E5E00001A /* MainInterface.storyboard */; };
 		E5E0000A1 /* ExternalFileImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E0000A2 /* ExternalFileImporter.swift */; };
+		E5E0000B1 /* CopyingDocumentImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E0000B2 /* CopyingDocumentImporter.swift */; };
 		E5F000001 /* ISHExecutionCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F000011 /* ISHExecutionCoordinator.swift */; };
 		E5F000002 /* MinisFsRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F000012 /* MinisFsRouter.swift */; };
 		E5F00001 /* LLMProviderFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F00002 /* LLMProviderFactory.swift */; };
@@ -773,6 +780,16 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		4E43504C0000000000000010 /* MNCLogosPreprocessor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = MNCLogosPreprocessor.h; path = NativeCompiler/Logos/MNCLogosPreprocessor.h; sourceTree = SOURCE_ROOT; };
+		4E43504C0000000000000012 /* MNCDebPackage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = MNCDebPackage.h; path = NativeCompiler/Package/MNCDebPackage.h; sourceTree = SOURCE_ROOT; };
+		4E43504C0000000000000013 /* MNCDebPackage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MNCDebPackage.m; path = NativeCompiler/Package/MNCDebPackage.m; sourceTree = SOURCE_ROOT; };
+		4E43504C0000000000000011 /* MNCLogosPreprocessor.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MNCLogosPreprocessor.m; path = NativeCompiler/Logos/MNCLogosPreprocessor.m; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000A /* MinisNativeCompiler.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = MinisNativeCompiler.h; path = NativeCompiler/MinisNativeCompiler.h; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000B /* MinisNativeCompiler.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MinisNativeCompiler.m; path = NativeCompiler/MinisNativeCompiler.m; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000C /* MNCToolchain.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = MNCToolchain.m; path = NativeCompiler/MNCToolchain.m; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000D /* CompilerOffload.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = CompilerOffload.h; path = NativeOffloads/CompilerOffload.h; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000E /* CompilerOffload.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = CompilerOffload.m; path = NativeOffloads/CompilerOffload.m; sourceTree = SOURCE_ROOT; };
+		4E43504C000000000000000F /* CompilerOffloadBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompilerOffloadBridge.swift; path = NativeOffloads/CompilerOffloadBridge.swift; sourceTree = SOURCE_ROOT; };
 		0ED149397BEA7E0408C92688 /* GroupVoiceModelsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroupVoiceModelsView.swift; sourceTree = "<group>"; };
 		0F5379380323FA8C6477708C /* GroupSlotPicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GroupSlotPicker.swift; sourceTree = "<group>"; };
 		16FF3462D09402F14B610CD6 /* VoiceWaveformView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoiceWaveformView.swift; sourceTree = "<group>"; };
@@ -1137,6 +1154,7 @@
 		E5E000019 /* ShareCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareCoordinator.swift; sourceTree = "<group>"; };
 		E5E00001A /* MainInterface.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = MainInterface.storyboard; sourceTree = "<group>"; };
 		E5E0000A2 /* ExternalFileImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalFileImporter.swift; sourceTree = "<group>"; };
+		E5E0000B2 /* CopyingDocumentImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyingDocumentImporter.swift; sourceTree = "<group>"; };
 		E5F000011 /* ISHExecutionCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISHExecutionCoordinator.swift; sourceTree = "<group>"; };
 		E5F000012 /* MinisFsRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinisFsRouter.swift; sourceTree = "<group>"; };
 		E5F00002 /* LLMProviderFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMProviderFactory.swift; sourceTree = "<group>"; };
@@ -1626,6 +1644,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4E43504C0000000000000001 /* NativeCompiler */ = {
+			isa = PBXGroup;
+			children = (
+				4E43504C0000000000000012 /* MNCDebPackage.h */,
+				4E43504C0000000000000013 /* MNCDebPackage.m */,
+				4E43504C0000000000000010 /* MNCLogosPreprocessor.h */,
+				4E43504C0000000000000011 /* MNCLogosPreprocessor.m */,
+				4E43504C000000000000000A /* MinisNativeCompiler.h */,
+				4E43504C000000000000000B /* MinisNativeCompiler.m */,
+				4E43504C000000000000000C /* MNCToolchain.m */,
+			);
+			name = NativeCompiler;
+			sourceTree = "<group>";
+		};
 		42A3821DABA8773E8A5BA57E /* Voice */ = {
 			isa = PBXGroup;
 			children = (
@@ -1810,6 +1842,7 @@
 		E51000031 /* Minis */ = {
 			isa = PBXGroup;
 			children = (
+				4E43504C0000000000000001 /* NativeCompiler */,
 				E51000011 /* MinisApp.swift */,
 				E5QA0102 /* AppDelegate.swift */,
 				E5E000018 /* Minis.entitlements */,
@@ -2220,6 +2253,7 @@
 				E5E000016 /* PendingShare.swift */,
 				E5E000019 /* ShareCoordinator.swift */,
 				E5E0000A2 /* ExternalFileImporter.swift */,
+				E5E0000B2 /* CopyingDocumentImporter.swift */,
 				E5E000017 /* SharedContainerStore.swift */,
 				AADDA9E02F6ECCF400B66649 /* ThumbnailCache.swift */,
 				4D4143000000000000000015 /* Platform */,
@@ -2264,6 +2298,9 @@
 		E5L000030 /* NativeOffloads */ = {
 			isa = PBXGroup;
 			children = (
+				4E43504C000000000000000D /* CompilerOffload.h */,
+				4E43504C000000000000000E /* CompilerOffload.m */,
+				4E43504C000000000000000F /* CompilerOffloadBridge.swift */,
 				E5L100011 /* NativeOffloadUtils.h */,
 				E5L100012 /* NativeOffloadUtils.m */,
 				E5L000011 /* FFmpegOffload.h */,
@@ -2934,6 +2971,7 @@
 				AAF00F032F50A00000049557 /* Embed Frameworks */,
 				E5E000060 /* Embed Foundation Extensions */,
 				E54000AE0 /* Strip Third-Party VAD Framework Symbols */,
+				4E43504C0000000000000002 /* Bundle Optional Native Compiler */,
 			);
 			buildRules = (
 			);
@@ -3195,6 +3233,18 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		4E43504C0000000000000002 /* Bundle Optional Native Compiler */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ();
+			outputPaths = ();
+			name = "Bundle Optional Native Compiler";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nSCRIPT=\"$SRCROOT/../../scripts/native-compiler/xcode-phase.sh\"\n/bin/sh \"$SCRIPT\"\n";
+		};
 		AC0000200 /* Generate Provider Customization */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -3263,6 +3313,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4E43504C0000000000000027 /* MNCDebPackage.m in Sources */,
+				4E43504C0000000000000025 /* MNCLogosPreprocessor.m in Sources */,
+				4E43504C000000000000001F /* MinisNativeCompiler.m in Sources */,
+				4E43504C0000000000000020 /* MNCToolchain.m in Sources */,
+				4E43504C0000000000000022 /* CompilerOffload.m in Sources */,
+				4E43504C0000000000000023 /* CompilerOffloadBridge.swift in Sources */,
 				AC0000202 /* ProviderCustomizationGenerated.swift in Sources */,
 				E54000AC1 /* DebugSkillGenerated.swift in Sources */,
 				E5FP00100 /* AppGroupChangeWatcher.swift in Sources */,
@@ -3637,6 +3693,7 @@
 				E5E000007 /* SharedContainerStore.swift in Sources */,
 				E5E000008 /* ShareCoordinator.swift in Sources */,
 				E5E0000A1 /* ExternalFileImporter.swift in Sources */,
+				E5E0000B1 /* CopyingDocumentImporter.swift in Sources */,
 				E5G000001 /* BackgroundKeepAliveManager.swift in Sources */,
 				E5G000002 /* AgentLiveActivityManager.swift in Sources */,
 				E5G000003 /* EnhancedBackgroundSettingsView.swift in Sources */,
@@ -4079,6 +4136,38 @@
 		4D41432A83978342F15AA2E8 /* Release-AppStore */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				MINIS_NATIVE_LOGOS_ENABLED = NO;
+				MINIS_NATIVE_LOGOS_ACTIVE = NO;
+				"MINIS_NATIVE_LOGOS_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_LOGOS_ENABLED)";
+				MINIS_NATIVE_LOGOS_CPP_NO = 0;
+				MINIS_NATIVE_LOGOS_CPP_YES = 1;
+				MINIS_NATIVE_LOGOS_CPP_DEFINITION = "MINIS_NATIVE_LOGOS_ENABLED=$(MINIS_NATIVE_LOGOS_CPP_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR = "$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/perl.xcframework/ios-arm64";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS = "$(MINIS_NATIVE_LOGOS_LINK_FLAGS_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_YES = "-framework perl";
+				MINIS_NATIVE_COMPILER_ENABLED = NO;
+				MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT = "$(SRCROOT)/../../build/native-compiler/toolchain";
+				MINIS_NATIVE_COMPILER_SDK_16_4_ROOT = "";
+				MINIS_NATIVE_COMPILER_SDK_26_0_ROOT = "";
+				MINIS_NATIVE_COMPILER_ACTIVE = NO;
+				"MINIS_NATIVE_COMPILER_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_COMPILER_ENABLED)";
+				MINIS_NATIVE_COMPILER_CPP_NO = 0;
+				MINIS_NATIVE_COMPILER_CPP_YES = 1;
+				MINIS_NATIVE_COMPILER_CPP_DEFINITION = "MINIS_NATIVE_COMPILER_ENABLED=$(MINIS_NATIVE_COMPILER_CPP_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR = "$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/ios_system.xcframework/ios-arm64";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS = "$(MINIS_NATIVE_COMPILER_LINK_FLAGS_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_YES = "-framework ios_system";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(MINIS_NATIVE_LOGOS_CPP_DEFINITION)",
+					"$(MINIS_NATIVE_COMPILER_CPP_DEFINITION)",
+					"$(inherited)",
+				);
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -4091,6 +4180,8 @@
 				ENABLE_PREVIEWS = YES;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
+					"$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR)",
+					"$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR)",
 					"$(SRCROOT)/../../build/frameworks",
 					"$(SRCROOT)/../../deps/frameworks",
 				);
@@ -4119,6 +4210,8 @@
 				LIBRARY_SEARCH_PATHS = "$(ISH_LIBS_DIR)";
 				MARKETING_VERSION = 1.16;
 				OTHER_LDFLAGS = (
+					"$(MINIS_NATIVE_LOGOS_LINK_FLAGS)",
+					"$(MINIS_NATIVE_COMPILER_LINK_FLAGS)",
 					"-lish_emu",
 					"-lish",
 					"-lfakefs",
@@ -4526,6 +4619,38 @@
 		E51000072 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				MINIS_NATIVE_LOGOS_ENABLED = NO;
+				MINIS_NATIVE_LOGOS_ACTIVE = NO;
+				"MINIS_NATIVE_LOGOS_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_LOGOS_ENABLED)";
+				MINIS_NATIVE_LOGOS_CPP_NO = 0;
+				MINIS_NATIVE_LOGOS_CPP_YES = 1;
+				MINIS_NATIVE_LOGOS_CPP_DEFINITION = "MINIS_NATIVE_LOGOS_ENABLED=$(MINIS_NATIVE_LOGOS_CPP_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR = "$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/perl.xcframework/ios-arm64";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS = "$(MINIS_NATIVE_LOGOS_LINK_FLAGS_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_YES = "-framework perl";
+				MINIS_NATIVE_COMPILER_ENABLED = NO;
+				MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT = "$(SRCROOT)/../../build/native-compiler/toolchain";
+				MINIS_NATIVE_COMPILER_SDK_16_4_ROOT = "";
+				MINIS_NATIVE_COMPILER_SDK_26_0_ROOT = "";
+				MINIS_NATIVE_COMPILER_ACTIVE = NO;
+				"MINIS_NATIVE_COMPILER_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_COMPILER_ENABLED)";
+				MINIS_NATIVE_COMPILER_CPP_NO = 0;
+				MINIS_NATIVE_COMPILER_CPP_YES = 1;
+				MINIS_NATIVE_COMPILER_CPP_DEFINITION = "MINIS_NATIVE_COMPILER_ENABLED=$(MINIS_NATIVE_COMPILER_CPP_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR = "$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/ios_system.xcframework/ios-arm64";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS = "$(MINIS_NATIVE_COMPILER_LINK_FLAGS_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_YES = "-framework ios_system";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(MINIS_NATIVE_LOGOS_CPP_DEFINITION)",
+					"$(MINIS_NATIVE_COMPILER_CPP_DEFINITION)",
+					"$(inherited)",
+				);
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -4538,6 +4663,8 @@
 				ENABLE_PREVIEWS = YES;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
+					"$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR)",
+					"$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR)",
 					"$(SRCROOT)/../../build/frameworks",
 					"$(SRCROOT)/../../deps/frameworks",
 				);
@@ -4566,6 +4693,8 @@
 				LIBRARY_SEARCH_PATHS = "$(ISH_LIBS_DIR)";
 				MARKETING_VERSION = 1.16;
 				OTHER_LDFLAGS = (
+					"$(MINIS_NATIVE_LOGOS_LINK_FLAGS)",
+					"$(MINIS_NATIVE_COMPILER_LINK_FLAGS)",
 					"-lish_emu",
 					"-lish",
 					"-lfakefs",
@@ -4585,6 +4714,38 @@
 		E51000073 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				MINIS_NATIVE_LOGOS_ENABLED = NO;
+				MINIS_NATIVE_LOGOS_ACTIVE = NO;
+				"MINIS_NATIVE_LOGOS_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_LOGOS_ENABLED)";
+				MINIS_NATIVE_LOGOS_CPP_NO = 0;
+				MINIS_NATIVE_LOGOS_CPP_YES = 1;
+				MINIS_NATIVE_LOGOS_CPP_DEFINITION = "MINIS_NATIVE_LOGOS_ENABLED=$(MINIS_NATIVE_LOGOS_CPP_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR = "$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_LOGOS_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/perl.xcframework/ios-arm64";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS = "$(MINIS_NATIVE_LOGOS_LINK_FLAGS_$(MINIS_NATIVE_LOGOS_ACTIVE))";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_LOGOS_LINK_FLAGS_YES = "-framework perl";
+				MINIS_NATIVE_COMPILER_ENABLED = NO;
+				MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT = "$(SRCROOT)/../../build/native-compiler/toolchain";
+				MINIS_NATIVE_COMPILER_SDK_16_4_ROOT = "";
+				MINIS_NATIVE_COMPILER_SDK_26_0_ROOT = "";
+				MINIS_NATIVE_COMPILER_ACTIVE = NO;
+				"MINIS_NATIVE_COMPILER_ACTIVE[sdk=iphoneos*][arch=arm64]" = "$(MINIS_NATIVE_COMPILER_ENABLED)";
+				MINIS_NATIVE_COMPILER_CPP_NO = 0;
+				MINIS_NATIVE_COMPILER_CPP_YES = 1;
+				MINIS_NATIVE_COMPILER_CPP_DEFINITION = "MINIS_NATIVE_COMPILER_ENABLED=$(MINIS_NATIVE_COMPILER_CPP_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR = "$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_NO = "";
+				MINIS_NATIVE_COMPILER_FRAMEWORK_DIR_YES = "$(MINIS_NATIVE_COMPILER_TOOLCHAIN_ROOT)/Vendor/ios_system.xcframework/ios-arm64";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS = "$(MINIS_NATIVE_COMPILER_LINK_FLAGS_$(MINIS_NATIVE_COMPILER_ACTIVE))";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_NO = "";
+				MINIS_NATIVE_COMPILER_LINK_FLAGS_YES = "-framework ios_system";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(MINIS_NATIVE_LOGOS_CPP_DEFINITION)",
+					"$(MINIS_NATIVE_COMPILER_CPP_DEFINITION)",
+					"$(inherited)",
+				);
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -4597,6 +4758,8 @@
 				ENABLE_PREVIEWS = YES;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				FRAMEWORK_SEARCH_PATHS = (
+					"$(MINIS_NATIVE_LOGOS_FRAMEWORK_DIR)",
+					"$(MINIS_NATIVE_COMPILER_FRAMEWORK_DIR)",
 					"$(SRCROOT)/../../build/frameworks",
 					"$(SRCROOT)/../../deps/frameworks",
 				);
@@ -4625,6 +4788,8 @@
 				LIBRARY_SEARCH_PATHS = "$(ISH_LIBS_DIR)";
 				MARKETING_VERSION = 1.16;
 				OTHER_LDFLAGS = (
+					"$(MINIS_NATIVE_LOGOS_LINK_FLAGS)",
+					"$(MINIS_NATIVE_COMPILER_LINK_FLAGS)",
 					"-lish_emu",
 					"-lish",
 					"-lfakefs",

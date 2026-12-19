@@ -10,7 +10,7 @@
 //     and the folder "Show N more" row).
 // Same stale-copy UAF family as AlertSelfCaptureUAFTests / CrashBatch0924Tests.
 //
-//   [1] AIChatView: the Always On .onReceive pair and the file importer
+//   [1] AIChatView: the Always On .onReceive pair and copy-mode document picker
 //   [2] ContentView: folderShowMoreRow and the search task
 //
 // Standalone: `cd src/ios/MinisTests/Standalone && swift StateWriterSelfCaptureUAFTests.swift`
@@ -40,9 +40,10 @@ check("screenSaverNow writer captures the projected Binding",
       chat.contains("$visibleScreenSaverNow.removeDuplicates()) { [screenSaverNow = $screenSaverNowThisChat] in"))
 check("no bare state write left in those .onReceive",
       !chat.contains("{ keepAwakeThisChat = $0 }") && !chat.contains("{ screenSaverNowThisChat = $0 }"))
-let importer = slice(chat, from: ".fileImporter(\n            isPresented: $showDocumentPicker", to: "switch result {")
-check("file importer found", !importer.isEmpty)
-check("file importer completion captures [vm]", importer.contains(") { [vm] result in"))
+let importer = slice(chat, from: ".copyingDocumentImporter(", to: "// [T-minisurl-wrong-active-session]")
+check("copying document importer found", !importer.isEmpty)
+check("copying importer completion captures [vm]", importer.contains(") { [vm] urls in"))
+check("copying importer does not capture the whole view", !importer.contains("self"))
 
 print("[2] ContentView")
 let list = source("Views/ContentView/ContentView+SessionList.swift")

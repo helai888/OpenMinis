@@ -160,6 +160,12 @@ struct MinisApp: App {
         // @State initializer (evaluated at ContentView instantiation, before any
         // .onAppear refresh) locks the sidebar title to the default even when the
         // user set a custom name. refreshCache() only reads the tiny SOUL.md file.
+        // Resolve the App Group/fallback and migrate legacy SOUL/memory files
+        // before the first synchronous SoulStore read. Without this ordering,
+        // ensureExists() could create a default fallback SOUL.md first and the
+        // later collision-safe migration would preserve that default instead
+        // of the user's existing legacy file.
+        Self.migrateSharedDirToAppGroup()
         SoulStore.refreshCache(source: "init")
         // Pre-warm KaTeX WKWebView as fallback for formulas SwiftMath can't render
         KaTeXRenderer.shared.warmUp()
@@ -821,6 +827,12 @@ struct MinisApp: App {
     }
 
     private static func registerFileProviderDomain() {
+        guard AIChatViewModel.hasSharedAppGroupContainer else {
+            lifecycleLog.error("[FileProvider] registration skipped: signed App Group container is unavailable; app is using private fallback storage")
+            SoulStore.ensureExists()
+            SoulStore.refreshCache(source: "onAppear-app-group-unavailable")
+            return
+        }
         logAppUpdateMarkerForFPTrace()
 
         // [T-ios-fp-mac-bootcrash] Circuit breaker, NOT a blanket disable.
@@ -1190,10 +1202,16 @@ struct MinisApp: App {
     /// 4. Old App Group MinisShared/ → App Group MinisFileProvider/shared/
     private static func migrateSharedDirToAppGroup() {
         let fm = FileManager.default
-        let library = fm.urls(for: .libraryDirectory, in: .userDomainMask).first!
-        let container = fm.containerURL(forSecurityApplicationGroupIdentifier: "group.com.openminis.app")!
+        guard let library = fm.urls(for: .libraryDirectory, in: .userDomainMask).first else {
+            lifecycleLog.error("[AppGroup] Library directory unavailable; skipping shared-directory migration")
+            return
+        }
+        let actualContainer = fm.containerURL(forSecurityApplicationGroupIdentifier: SharedContainerStore.appGroupID)
+        if actualContainer == nil {
+            lifecycleLog.error("[AppGroup] shared container unavailable; migrating only legacy app-private directories into the local fallback")
+        }
 
-        let migrations: [(source: URL, dest: URL, label: String)] = [
+        var migrations: [(source: URL, dest: URL, label: String)] = [
             // Legacy Library/MinisChat/shared → new shared
             (library.appendingPathComponent("MinisChat/shared", isDirectory: true),
              AIChatViewModel.minisSharedPersistentDir, "shared"),
@@ -1203,10 +1221,26 @@ struct MinisApp: App {
             // Legacy Library/MinisChat/skills → new skills
             (library.appendingPathComponent("MinisChat/skills", isDirectory: true),
              AIChatViewModel.minisSkillsPersistentDir, "skills"),
-            // Old App Group MinisShared → new shared
-            (container.appendingPathComponent("MinisShared", isDirectory: true),
-             AIChatViewModel.minisSharedPersistentDir, "MinisShared→shared"),
+            // Old App Group MinisShared → new shared (only when the real group exists).
         ]
+        if let actualContainer {
+            // If an earlier launch ran without the entitlement, its private
+            // fallback is now the source of truth for app-owned data. Move it
+            // into the real group after a correctly signed build is installed.
+            let fallbackProviderRoot = AIChatViewModel.minisAppGroupFallbackContainerRoot
+                .appendingPathComponent("MinisFileProvider", isDirectory: true)
+            for sub in ["memory", "skills", "shared"] {
+                migrations.append((fallbackProviderRoot.appendingPathComponent(sub, isDirectory: true),
+                                  AIChatViewModel.minisAppGroupRoot.appendingPathComponent(sub, isDirectory: true),
+                                  "fallback/\(sub)→AppGroup/\(sub)"))
+            }
+            migrations.append((AIChatViewModel.minisAppGroupFallbackContainerRoot
+                                  .appendingPathComponent("MinisConfig", isDirectory: true),
+                              AIChatViewModel.minisConfigRoot,
+                              "fallback/config→AppGroup/config"))
+            migrations.append((actualContainer.appendingPathComponent("MinisShared", isDirectory: true),
+                              AIChatViewModel.minisSharedPersistentDir, "MinisShared→shared"))
+        }
 
         for migration in migrations {
             guard fm.fileExists(atPath: migration.source.path) else { continue }

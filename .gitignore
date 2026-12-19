@@ -163,3 +163,7 @@ src/android/app/libs/rclone.aar
 deps/aot/*.S
 deps/aot/.build/
 deps/aot/.build-iphonesimulator/
+
+# Optional Dylix Perl framework is provisioned from the pinned toolchain
+# archive at build time; never stage its Mach-O in the source checkout.
+Vendor/NativeCompiler/PerlFramework/

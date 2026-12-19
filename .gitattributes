@@ -1,0 +1,4 @@
+# `git archive` source bundles must not ship the optional Mach-O Perl runtime.
+# The binary is fetched only through the pinned toolchain provisioning flow.
+Vendor/NativeCompiler/PerlFramework/perl export-ignore
+Vendor/NativeCompiler/PerlFramework/Info.plist export-ignore

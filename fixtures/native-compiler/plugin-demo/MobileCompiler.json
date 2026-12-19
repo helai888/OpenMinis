@@ -1,0 +1,28 @@
+{
+  "productName": "MinisCompilerDemo",
+  "sources": [
+    "Tweak.xm",
+    "DemoTarget.m"
+  ],
+  "sdkVersion": "16.4",
+  "deploymentTarget": "15.0",
+  "cpuArchitecture": "arm64",
+  "objcArc": true,
+  "frameworks": [
+    "Foundation"
+  ],
+  "logosGenerator": "internal",
+  "package": true,
+  "packageSchemes": [
+    "rootless",
+    "rootful",
+    "roothide"
+  ],
+  "exportDylib": true,
+  "resources": [
+    {
+      "source": "resources/mapped-note.txt",
+      "destination": "Library/Application Support/MinisCompilerDemo/Resources/mapped-note.txt"
+    }
+  ]
+}

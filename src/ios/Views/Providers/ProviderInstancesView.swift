@@ -162,30 +162,22 @@ struct ProviderInstancesView: View {
             }
             .macSheetFrame()
         }
-        .fileImporter(isPresented: $showImportFile, allowedContentTypes: [.json]) { result in
-            switch result {
-            case .success(let url):
-                guard url.startAccessingSecurityScopedResource() else {
-                    importMessage = AppLocalized("Cannot access the selected file.")
-                    showImportResult = true
-                    return
-                }
-                defer { url.stopAccessingSecurityScopedResource() }
-                guard let data = try? Data(contentsOf: url),
-                      let json = String(data: data, encoding: .utf8) else {
-                    importMessage = AppLocalized("Failed to read file.")
-                    showImportResult = true
-                    return
-                }
-                if let label = store.importInstanceJSON(json) {
-                    importMessage = AppLocalized("Imported provider \"\(label)\" successfully.")
-                } else {
-                    importMessage = AppLocalized("Invalid provider configuration file.")
-                }
+        .copyingDocumentImporter(isPresented: $showImportFile, allowedContentTypes: [.json]) { urls in
+            guard let url = urls?.first else { return }
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            guard let data = try? Data(contentsOf: url),
+                  let json = String(data: data, encoding: .utf8) else {
+                importMessage = AppLocalized("Failed to read file.")
                 showImportResult = true
-            case .failure:
-                break
+                return
             }
+            if let label = store.importInstanceJSON(json) {
+                importMessage = AppLocalized("Imported provider \"\(label)\" successfully.")
+            } else {
+                importMessage = AppLocalized("Invalid provider configuration file.")
+            }
+            showImportResult = true
         }
         // [T-provider-group-swipe-actions] Swipe-Edit lands on the very screen
         // the row taps into, so there is one provider editor, not two.

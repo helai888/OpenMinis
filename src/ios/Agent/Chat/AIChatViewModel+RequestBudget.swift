@@ -506,21 +506,64 @@ extension AIChatViewModel {
             .appendingPathComponent("browser", isDirectory: true)
     }
 
+    /// Stable private storage root used only when iOS cannot supply the signed
+    /// App Group container. It is also the source for best-effort migration
+    /// back into the shared container after signing is corrected.
+    nonisolated static var minisAppGroupFallbackContainerRoot: URL {
+        AppDirectories.library
+            .appendingPathComponent("MinisChat", isDirectory: true)
+            .appendingPathComponent("AppGroupFallback", isDirectory: true)
+    }
+
+    /// Resolve the real App Group once. A signed build without the entitlement
+    /// must still launch: use private Library storage for the app-owned data,
+    /// log the degradation, and keep FileProvider/share-extension features
+    /// disabled until the signed entitlements are corrected. This fallback is
+    /// intentionally NOT advertised as a shared container.
+    nonisolated private static let appGroupContainerResolution: (url: URL, isShared: Bool) = {
+        let groupID = SharedContainerStore.appGroupID
+        if let container = AppDirectories.appGroupContainer(groupID) {
+            return (container, true)
+        }
+
+        let fallback = AppDirectories.library
+            .appendingPathComponent("MinisChat", isDirectory: true)
+            .appendingPathComponent("AppGroupFallback", isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: fallback, withIntermediateDirectories: true)
+        } catch {
+            logger.error("[AppGroup] container unavailable for \(groupID); fallback directory creation failed: \(error.localizedDescription)")
+        }
+        logger.error("[AppGroup] container unavailable for \(groupID); using app-private fallback at \(fallback.path). FileProvider/share extension access is unavailable until signing entitlements are fixed.")
+        return (fallback, false)
+    }()
+
+    /// True only when iOS returned the entitled cross-process App Group.
+    nonisolated static var hasSharedAppGroupContainer: Bool {
+        appGroupContainerResolution.isShared
+    }
+
+    /// Container root used by MinisFileProvider and private app metadata. When
+    /// the signed App Group is unavailable this resolves to a private Library
+    /// fallback, preventing the startup force-unwrap crash without pretending
+    /// that extensions can see the fallback.
+    nonisolated static var minisAppGroupContainerRoot: URL {
+        appGroupContainerResolution.url
+    }
+
     /// App Group container root for FileProvider-visible directories.
     /// Everything under this path is exposed to iOS Files via the replicated
     /// FileProvider extension. Keep ONLY user-facing subdirs (shared, skills,
     /// memory) here — anything else leaks into "On My iPhone → Minis".
     nonisolated static var minisAppGroupRoot: URL {
-        AppDirectories.appGroupContainer(SharedContainerStore.appGroupID)!
-            .appendingPathComponent("MinisFileProvider", isDirectory: true)
+        minisAppGroupContainerRoot.appendingPathComponent("MinisFileProvider", isDirectory: true)
     }
 
     /// App Group subdirectory for private metadata that must NOT be exposed
     /// to iOS Files (mounted-folders.json, FileProvider extension logs, etc).
-    /// Sibling of `minisAppGroupRoot` inside the same App Group container.
+    /// Sibling of `minisAppGroupRoot` inside the same resolved container.
     nonisolated static var minisConfigRoot: URL {
-        let url = AppDirectories.appGroupContainer(SharedContainerStore.appGroupID)!
-            .appendingPathComponent("MinisConfig", isDirectory: true)
+        let url = minisAppGroupContainerRoot.appendingPathComponent("MinisConfig", isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }

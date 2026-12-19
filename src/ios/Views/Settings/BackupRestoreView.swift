@@ -96,15 +96,9 @@ struct BackupRestoreView: View {
         }
         .modifier(StandaloneTitle(title: AppLocalized("Restore"),
                                  active: !embedded))
-        .fileImporter(isPresented: $showPicker,
-                      allowedContentTypes: [BackupDelivery.contentType, .data],
-                      allowsMultipleSelection: false) { result in
-            switch result {
-            case .success(let urls):
-                if let url = urls.first { load(url) }
-            case .failure(let error):
-                errorText = error.localizedDescription
-            }
+        .copyingDocumentImporter(isPresented: $showPicker,
+                                 allowedContentTypes: [BackupDelivery.contentType, .data]) { urls in
+            if let url = urls?.first { load(url) }
         }
         .sheet(isPresented: $showServerPicker) {
             ServerRestorePickerSheet { url in

@@ -1,0 +1,10 @@
+{
+  "productName": "Probe",
+  "sources": [
+    "Probe.c"
+  ],
+  "sdkVersion": "16.4",
+  "deploymentTarget": "15.0",
+  "cpuArchitecture": "arm64",
+  "package": false
+}
